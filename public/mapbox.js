@@ -1,10 +1,9 @@
 mapboxgl.accessToken = "pk.eyJ1IjoiZmx5aW5ndHJvbGxleWNhcnMiLCJhIjoiUU1PT3k2RSJ9.YjUouHi0jFUbizq5W2-liA";
 const map = new mapboxgl.Map({
   container: "map",
-  // Choose from Mapbox's core styles, or make your own style with Mapbox Studio
   style: "mapbox://styles/mapbox/dark-v11",
-  center: [-103.5917, 40.6699],
-  zoom: 3,
+  center: [-121.28883, 47.29693],
+  zoom: 9,
 });
 
 map.on("load", () => {
@@ -14,9 +13,9 @@ map.on("load", () => {
   map.addSource("trailheads", {
     type: "geojson",
     data: "/trailheads.geojson",
-    cluster: true,
-    clusterMaxZoom: 14, // Max zoom to cluster points on
-    clusterRadius: 50, // Radius of each cluster when clustering points (defaults to 50)
+    // cluster: true,
+    // clusterMaxZoom: 14, // Max zoom to cluster points on
+    // clusterRadius: 50, // Radius of each cluster when clustering points (defaults to 50)
   });
 
   map.addLayer({
