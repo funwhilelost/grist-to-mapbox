@@ -25,14 +25,23 @@ fastify.register(require("@fastify/view"), {
 
 // Our main GET home page route, pulls from src/pages/index.hbs
 fastify.get("/", async (request, reply) => {
-  var fetchHeaders = new Headers();
-  fetchHeaders.append("Authorization", `Bearer ${process.env.GRIST_API_KEY}`);
-
   var response = await fetch(
     "https://docs.getgrist.com/api/docs/ctScWaoTj7UAKGxm1mVpuK/tables/Tours/records",
-    { method: 'GET', redirect: 'follow', headers: fetchHeaders }
+    { method: 'GET', redirect: 'follow', headers: { "Authorization": `Bearer ${process.env.GRIST_API_KEY}` } }
   );
   var json = await response.text();
+  return reply.view("/src/pages/index.hbs", { greeting: json });
+});
+
+// Our main GET home page route, pulls from src/pages/index.hbs
+fastify.get("/trailheads.geojson", async (request, reply) => {
+  var response = await fetch(
+    "https://docs.getgrist.com/api/docs/ctScWaoTj7UAKGxm1mVpuK/tables/Tours/records",
+    { method: 'GET', redirect: 'follow', headers: { "Authorization": `Bearer ${process.env.GRIST_API_KEY}` } }
+  );
+  var json = await response.text();
+  var data = JSON.parse(json);
+  var trailheads = data.
   return reply.view("/src/pages/index.hbs", { greeting: json });
 });
 
