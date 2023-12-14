@@ -1,4 +1,5 @@
 const path = require("path");
+const fetch = require("node-fetch");
 
 // Require the fastify framework and instantiate it
 const fastify = require("fastify")({
@@ -23,13 +24,16 @@ fastify.register(require("@fastify/view"), {
 });
 
 // Our main GET home page route, pulls from src/pages/index.hbs
-fastify.get("/", function (request, reply) {
-  // params is an object we'll pass to our handlebars template
-  let params = {
-    greeting: "Hello Node!",
-  };
-  // request.query.paramName <-- a querystring example
-  return reply.view("/src/pages/index.hbs", params);
+fastify.get("/", async (request, reply) => {
+  var fetchHeaders = new Headers();
+  fetchHeaders.append("Authorization", `Bearer ${process.env.GRIST_API_KEY}`);
+
+  var response = await fetch(
+    "https://docs.getgrist.com/api/docs/ctScWaoTj7UAKGxm1mVpuK/tables/Tours/records",
+    { method: 'GET', redirect: 'follow', headers: fetchHeaders }
+  );
+  var json = await response.text();
+  return reply.view("/src/pages/index.hbs", { greeting: json });
 });
 
 // A POST route to handle form submissions
