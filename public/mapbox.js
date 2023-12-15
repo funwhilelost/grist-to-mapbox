@@ -1,12 +1,31 @@
 mapboxgl.accessToken = "pk.eyJ1IjoiZmx5aW5ndHJvbGxleWNhcnMiLCJhIjoiUU1PT3k2RSJ9.YjUouHi0jFUbizq5W2-liA";
 const map = new mapboxgl.Map({
   container: "map",
-  style: "mapbox://styles/mapbox/dark-v11",
+  style: "mapbox://styles/mapbox/outdoors-v11",
   center: [-121.28883, 47.29693],
   zoom: 6,
 });
 
 map.on("load", () => {
+  map.addSource("trail", {
+    type: "geojson",
+    data: "https://docs.getgrist.com/api/docs/ctScWaoTj7UAKGxm1mVpuK/attachments/1/download",
+  });
+  
+  map.addLayer({
+    'id': 'route',
+    'type': 'line',
+    'source': 'route',
+    'layout': {
+    'line-join': 'round',
+    'line-cap': 'round'
+    },
+    'paint': {
+    'line-color': '#888',
+    'line-width': 8
+    }
+  });
+
   // Add a new source from our GeoJSON data and
   // set the 'cluster' option to true. GL-JS will
   // add the point_count property to your source data.
@@ -61,9 +80,9 @@ map.on("load", () => {
     filter: ["!", ["has", "point_count"]],
     paint: {
       "circle-color": "#11b4da",
-      "circle-radius": 4,
-      "circle-stroke-width": 1,
-      "circle-stroke-color": "#fff",
+      "circle-radius": 8,
+      "circle-stroke-width": 2,
+      "circle-stroke-color": "#111",
     },
   });
 
