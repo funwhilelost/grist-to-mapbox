@@ -53,7 +53,7 @@ fastify.get("/trailheads.geojson", async (request, reply) => {
 
   return reply.send({
     "type": "FeatureCollection",
-    "features": [
+    "features":
       // map the trailheads objects into GeoJSON features
       trailheads.map(t => ({
         "type": "Feature",
@@ -62,14 +62,13 @@ fastify.get("/trailheads.geojson", async (request, reply) => {
         // "geometry": { "type": "Point", "coordinates": [ -151.5129, 63.1016, 0.0 ] } },
         "geometry": {
           "coordinates": [
-            t.lat,
             t.lon,
-            0.0
+            t.lat,
+            // altitude 0
           ],
           "type": "Point"
         }
       }))
-    ]
   });
 });
 

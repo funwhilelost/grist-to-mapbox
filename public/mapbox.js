@@ -3,7 +3,7 @@ const map = new mapboxgl.Map({
   container: "map",
   style: "mapbox://styles/mapbox/dark-v11",
   center: [-121.28883, 47.29693],
-  zoom: 9,
+  zoom: 6,
 });
 
 map.on("load", () => {
@@ -13,9 +13,9 @@ map.on("load", () => {
   map.addSource("trailheads", {
     type: "geojson",
     data: "/trailheads.geojson",
-    // cluster: true,
-    // clusterMaxZoom: 14, // Max zoom to cluster points on
-    // clusterRadius: 50, // Radius of each cluster when clustering points (defaults to 50)
+    cluster: true,
+    clusterMaxZoom: 14, // Max zoom to cluster points on
+    clusterRadius: 50, // Radius of each cluster when clustering points (defaults to 50)
   });
 
   map.addLayer({
