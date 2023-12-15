@@ -58,13 +58,10 @@ fastify.get("/trailheads.geojson", async (request, reply) => {
       trailheads.map(t => ({
         "type": "Feature",
         "properties": { id: t.id, name: t.name },
-        // earthquake example "properties": { "id": "ak16994521", "mag": 2.3, "time": 1507425650893, "felt": null, "tsunami": 0 },
-        // "geometry": { "type": "Point", "coordinates": [ -151.5129, 63.1016, 0.0 ] } },
         "geometry": {
           "coordinates": [
             t.lon,
             t.lat,
-            // altitude 0
           ],
           "type": "Point"
         }

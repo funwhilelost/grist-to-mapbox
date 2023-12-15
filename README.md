@@ -1,6 +1,7 @@
 # Serve Records from Grist Table
 
-This pulls all the records from a Grist table and displays them.
+This pulls all the records from a [Grist table](https://docs.getgrist.com/ctScWaoTj7UA/Research/p/1) and
+displays them.
 
 ## Setup Steps
 
@@ -13,13 +14,6 @@ const fetch = require("node-fetch");
 ## Grist Data
 
 Make a Document in Grist, add a table, then add some props like lat/lon.  Get an API key for Grist from your account page.
-
-Get tables:
-```shell
-curl --location 'https://docs.getgrist.com/api/docs/<<id>>/tables' \
---header 'Authorization: Bearer <<key>>' \
-```
-
 
 ## Grist API Call -> Map to GeoJSON
 
