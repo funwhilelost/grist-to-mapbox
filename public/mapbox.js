@@ -1,13 +1,13 @@
 mapboxgl.accessToken = "pk.eyJ1IjoiZmx5aW5ndHJvbGxleWNhcnMiLCJhIjoiUU1PT3k2RSJ9.YjUouHi0jFUbizq5W2-liA";
 const map = new mapboxgl.Map({
   container: "map",
-  style: "mapbox://styles/mapbox/outdoors-v11",
+  style: "mapbox://styles/flyingtrolleycars/clq6vmukc000v01po8y4w0dsp", // "mapbox://styles/mapbox/outdoors-v11",
   center: [-121.28883, 47.29693],
   zoom: 6,
 });
 
 map.on("load", () => {
-  map.addSource("trail", {
+  map.addSource("route", {
     type: "geojson",
     data: "https://docs.getgrist.com/api/docs/ctScWaoTj7UAKGxm1mVpuK/attachments/1/download",
   });
@@ -17,12 +17,12 @@ map.on("load", () => {
     'type': 'line',
     'source': 'route',
     'layout': {
-    'line-join': 'round',
-    'line-cap': 'round'
+      'line-join': 'round',
+      'line-cap': 'round'
     },
     'paint': {
-    'line-color': '#888',
-    'line-width': 8
+      'line-color': '#888',
+      'line-width': 8
     }
   });
 
